@@ -6,6 +6,7 @@
     <meta http-equiv="X-UA-Compatible" content="ie=edge" />
     <title>Talon Trace | Trail Details</title>
     <link rel="stylesheet" href="../css/toastify.css" />
+    <link rel="stylesheet" href="../libs/leaflet/leaflet.css">
     <link rel="stylesheet" href="../css/style.css" />
   </head>
   <body>
@@ -409,6 +410,73 @@
 
   <p class="info-modal__footnote">Other apps may not display Talon Trace's extra trail details.</p>
 </div>
+
+<!-- FOLLOW DIRECTION MODAL. Opened by #followTrailBtn.
+     Read the choice: document.querySelector('input[name="trailDirection"]:checked').value
+     gives "forward" (A to B) or "reverse" (B to A). -->
+<div class="modal-scrim" id="followDirectionModalScrim"></div>
+<div class="tt-modal" id="followDirectionModal" role="dialog" aria-modal="true" aria-labelledby="followDirectionModalTitle" tabindex="-1">
+  <div class="tt-modal__handle"></div>
+
+  <div class="tt-modal__header">
+    <span class="tt-modal__icon">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20 L10 12 L14 15 L20 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="6" r="2" fill="currentColor"/></svg>
+    </span>
+    <div class="tt-modal__heading">
+      <h2 class="tt-modal__title" id="followDirectionModalTitle">Choose your direction</h2>
+      <p class="tt-modal__subtitle" id="followDirectionTrailName">Dad's Place Trail</p>
+    </div>
+  </div>
+
+  <div class="tt-modal__body">
+    <fieldset class="direction-picker">
+      <legend class="direction-picker__legend">Direction of travel</legend>
+      <label class="direction-option">
+        <input type="radio" name="trailDirection" id="directionForward" value="forward" class="direction-option__input" checked>
+        <span class="direction-option__card">
+          <span class="direction-option__route" aria-hidden="true">
+            <span class="direction-node direction-node--a">A</span>
+            <svg class="direction-arrow" viewBox="0 0 22 14" fill="none"><path d="M1 7h19m0 0l-5-5m5 5l-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span class="direction-node direction-node--b">B</span>
+          </span>
+          <span class="direction-option__text">
+            <span class="direction-option__title">Start to end</span>
+            <span class="direction-option__desc">Follow the trail the way you recorded it.</span>
+          </span>
+          <span class="direction-option__check" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </span>
+      </label>
+      <label class="direction-option">
+        <input type="radio" name="trailDirection" id="directionReverse" value="reverse" class="direction-option__input">
+        <span class="direction-option__card">
+          <span class="direction-option__route" aria-hidden="true">
+            <span class="direction-node direction-node--b">B</span>
+            <svg class="direction-arrow" viewBox="0 0 22 14" fill="none"><path d="M1 7h19m0 0l-5-5m5 5l-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span class="direction-node direction-node--a">A</span>
+          </span>
+          <span class="direction-option__text">
+            <span class="direction-option__title">End to start</span>
+            <span class="direction-option__desc">Retrace the trail back to where you began.</span>
+          </span>
+          <span class="direction-option__check" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </span>
+      </label>
+    </fieldset>
+  </div>
+
+  <div class="tt-modal__actions" id="action-btn-container">
+    <button type="button" class="btn btn--secondary" id="cancelFollowDirectionBtn">Cancel</button>
+    <button type="button" class="btn btn--primary" id="confirmFollowDirectionBtn">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20 L10 12 L14 15 L20 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="6" r="2" fill="currentColor"/></svg>
+      Start Following
+    </button>
+  </div>
+</div>
+
       <!-- ==================== BOTTOM NAVIGATION ==================== -->
       <nav class="bottom-nav" aria-label="Primary">
         <a
@@ -522,6 +590,7 @@
         </a>
       </nav>
     </div>
+    <script type="text/javascript" charset="utf-8" src="../libs/leaflet/leaflet.js"></script>
     <script type="text/javascript" charset="utf-8" src="../js/toastify.js"></script>
     <script type="module" charset="utf-8" src="../js/export-gpx.js"></script>
     <script type="module" charset="utf-8" src="../js/utils.js"></script>
