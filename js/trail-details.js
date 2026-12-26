@@ -66,6 +66,7 @@ async function getTrailObject() {
 
 trailObj = await getTrailObject()
 
+
 function displayTrailDetails() {
   console.log(trailObj)
   let trailName = trailObj.trail.name

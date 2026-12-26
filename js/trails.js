@@ -1,6 +1,8 @@
 import { getAllTrails } from './db.js';
 
+
 const trailsObject = await getAllTrails()
+
 
 
 const allFilter = document.querySelector('#all_filter')

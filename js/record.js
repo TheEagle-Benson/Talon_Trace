@@ -1,5 +1,5 @@
 import {geo_optional_args, success_callback, error_callback, matrixList, filteredCoords, updateTrailsCallback, updateUi, updateGpsReady } from './gps.js';
-import { calculateTotalDistance, calculateTotalElapsedTime, formatTime, notify } from './utils.js';
+import { calculateTotalDistance, calculateTotalElapsedTime, formatTime, notify, enableStoragePersistence } from './utils.js';
 import { saveTrail } from './db.js';
 
 let watchID = null
@@ -305,6 +305,7 @@ confirmSaveTrailBtn.addEventListener("click", async (event) => {
   let returnValue = await saveTrail(trailObjectDb)
   if (returnValue.status === "success") {
     notify(returnValue.message, "toast-success")
+    await enableStoragePersistence()
   }
   
   if (returnValue.status === "errror") {

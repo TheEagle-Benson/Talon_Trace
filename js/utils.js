@@ -40,3 +40,24 @@ export function notify(message, className = "") {
     className: className
   }).showToast()
 }
+
+export async function enableStoragePersistence() {
+  if (!navigator.storage || !navigator.storage.persist) {
+    console.warn("browser does not support storage api")
+    return false
+  }
+  let isAlreadyPersisted = await navigator.storage.persisted()
+  if (isAlreadyPersisted) {
+    console.log("Persistence is already enabled")
+    return true 
+  }
+
+  let PersistenceGranted = await navigator.storage.persist()
+  if (PersistenceGranted) {
+    console.log("persistence permission granted")
+    return true 
+  } else {
+    console.log("persistence permission not granted")
+    return false
+  }
+}

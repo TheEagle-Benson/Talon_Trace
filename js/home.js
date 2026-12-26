@@ -30,7 +30,6 @@ async function displayStat() {
     emptyState.style.display = 'flex'
     return
   }
-
   let totalRecordedTrailCount = res.trail.length 
   let totalTrailDistance = 0
   res.trail.forEach(trail => {
