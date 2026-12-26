@@ -2806,3 +2806,259 @@ svg {
 .direction-option__input:checked + .direction-option__card .direction-option__check{
   background: var(--brass-400); border-color: var(--brass-400); color: var(--ink-950);
 }
+
+
+/* ==========================================================================
+   TRAIL PROGRESS NOTIFICATION (Follow mode)
+   Non-blocking card pinned under the record top bar. No scrim, so the map
+   stays usable. Toggle `.is-open` to show/hide.
+   ========================================================================== */
+.trail-progress{
+  position: fixed;
+  top: calc(env(safe-area-inset-top, 0px) + 72px);   /* sits below .record-topbar */
+  left: 50%;
+  width: calc(100% - (var(--gutter) * 2));
+  max-width: calc(480px - (var(--gutter) * 2));
+  background: var(--ink-900);
+  border: 1px solid var(--ink-700);
+  border-radius: var(--radius-lg);
+  padding: 14px 16px 16px;
+  box-shadow: 0 14px 36px rgba(0,0,0,0.5);
+  z-index: 120;
+  visibility: hidden;
+  opacity: 0;
+  transform: translate(-50%, -14px);
+  transition: transform 0.28s var(--ease), opacity 0.28s var(--ease), visibility 0s linear 0.28s;
+}
+.trail-progress.is-open{
+  visibility: visible;
+  opacity: 1;
+  transform: translate(-50%, 0);
+  transition: transform 0.28s var(--ease), opacity 0.28s var(--ease), visibility 0s;
+}
+
+.trail-progress__head{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.trail-progress__brand{
+  flex: 1;
+  min-width: 0;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--paper-100);
+}
+.trail-progress__tag{
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(63,201,168,0.12);
+  border: 1px solid rgba(63,201,168,0.28);
+  color: var(--teal-300);
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.trail-progress__close{
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  background: var(--ink-800);
+  border: 1px solid var(--ink-700);
+  color: var(--fog-400);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.trail-progress__close svg{ width: 14px; height: 14px; }
+.trail-progress__close:hover{ color: var(--paper-100); }
+
+.trail-progress__main{
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 14px;
+}
+.trail-progress__value{
+  font-family: var(--font-display);
+  font-size: 38px;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--teal-400);
+  font-variant-numeric: tabular-nums;
+}
+.trail-progress__value .unit{
+  font-size: 20px;
+  font-weight: 700;
+  margin-left: 4px;
+}
+.trail-progress__label{
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--fog-500);
+}
+
+.trail-progress__track{
+  height: 5px;
+  border-radius: 99px;
+  background: var(--ink-700);
+  overflow: hidden;
+  margin: 14px 0;
+}
+.trail-progress__fill{
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--teal-500), var(--teal-400));
+  transition: width 0.4s var(--ease);
+}
+
+.trail-progress__stats{
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--ink-700);
+}
+.trail-progress__track + .trail-progress__stats{ margin-top: 0; }
+.trail-progress__stat{
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.trail-progress__stat--end{ text-align: right; }
+.trail-progress__stat-value{
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--paper-100);
+  font-variant-numeric: tabular-nums;
+}
+.trail-progress__stat-label{
+  font-size: 12px;
+  color: var(--fog-500);
+}
+
+@media (prefers-reduced-motion: reduce){
+  .trail-progress, .trail-progress__fill{
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+}
+
+
+.travel-modal {
+  left: 50%;
+  right: auto;
+  top: 50%;
+  bottom: auto;
+  width: calc(100% - 24px);
+  max-width: 420px;
+  max-height: calc(100dvh - 24px);
+  padding: 12px;
+  border-radius: 18px;
+  border-bottom: 1px solid var(--ink-700);
+  overflow-y: auto;
+  transform: translate(-50%, -46%);
+}
+
+.travel-modal.is-open {
+  transform: translate(-50%, -50%);
+}
+.eyebrow {
+  color: #d6a34a;
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 2px;
+}
+
+.modal-heading h2 {
+  margin: 9px 0;
+  font-size: 23px;
+}
+
+.modal-heading p {
+  color: #a9b8bb;
+  font-size: 12px;
+  line-height: 1.55;
+  margin-bottom: 18px;
+}
+
+.travel-options {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 9px;
+}
+
+.travel-option {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 58px;
+  padding: 10px;
+  border: 1px solid #354a50;
+  border-radius: 10px;
+  background: #1d3036;
+  color: #e7edf0;
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.travel-option input {
+  accent-color: #d6a34a;
+}
+
+.travel-option.selected {
+  border-color: #d6a34a;
+  background: #293238;
+}
+
+.travel-icon {
+  font-size: 18px;
+}
+
+.modal-note {
+  margin: 16px 0;
+  padding: 11px;
+  border-radius: 9px;
+  background: #172e32;
+  color: #a8c3c0;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 9px;
+}
+
+.modal-actions button {
+  padding: 12px;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.cancel-btn {
+  flex: 1;
+  color: #d0d9da;
+  background: transparent;
+  border: 1px solid #526268;
+}
+
+.continue-btn {
+  flex: 1.6;
+  color: #172126;
+  background: #d6a34a;
+  border: none;
+}
+
+.travel-modal {
+  display: none;
+}
+
+.travel-modal.is-open {
+  display: flex;
+}

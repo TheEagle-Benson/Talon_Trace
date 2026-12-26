@@ -477,6 +477,118 @@
   </div>
 </div>
 
+<!-- ==================== TRAIL PROGRESS NOTIFICATION ====================
+     Shown while following a saved trail. Toggle `.is-open` to show/hide.
+     JS updates: #progressCovered, #progressRemaining, #progressEta, #progressFill
+     Close button: #closeTrailProgressBtn
+     ====================================================================== -->
+<div class="trail-progress" id="trailProgressNotice" role="status" aria-live="polite" aria-atomic="true">
+  <div class="trail-progress__head">
+    <span class="trail-progress__brand">Talon Trace</span>
+    <span class="trail-progress__tag">Navigation update</span>
+    <button type="button" class="trail-progress__close" id="closeTrailProgressBtn" aria-label="Dismiss progress update">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+
+  <div class="trail-progress__main">
+    <span class="trail-progress__value" id="progressCovered">1.2<span class="unit">km</span></span>
+    <span class="trail-progress__label">Distance covered</span>
+  </div>
+
+  <!-- Optional: delete this block if you don't want the bar. JS sets the width, e.g. 60% -->
+  <div class="trail-progress__track" aria-hidden="true">
+    <div class="trail-progress__fill" id="progressFill" style="width:60%"></div>
+  </div>
+
+  <div class="trail-progress__stats">
+    <div class="trail-progress__stat">
+      <span class="trail-progress__stat-value" id="progressRemaining">800 m</span>
+      <span class="trail-progress__stat-label">Remaining</span>
+    </div>
+    <div class="trail-progress__stat trail-progress__stat--end">
+      <span class="trail-progress__stat-value" id="progressEta">12 min</span>
+      <span class="trail-progress__stat-label">Estimated time left</span>
+    </div>
+  </div>
+</div>
+
+
+
+<!--NAVIGATION MODE PREFERENCE MODAL  -->
+<div class="modal-scrim" id="travelModalScrim"></div>
+<div class="tt-modal travel-modal" id="travel-modal">
+  <div class="modal-heading">
+    <span class="eyebrow">NAVIGATION PREFERENCE</span>
+    <h2>How are you travelling?</h2>
+    <p>
+      Choose your mode of transport. Talon Trace will use it
+      to calculate the best route back to your trail.
+    </p>
+  </div>
+
+  <div class="travel-options" id="travelOptions">
+    <label class="travel-option">
+      <input type="radio" name="travelMode" value="car" id="navigationModeOption">
+      <span class="travel-icon">🚗</span>
+      <span>Car</span>
+    </label>
+
+    <label class="travel-option selected">
+      <input type="radio" name="travelMode" value="walking" id="navigationModeOption" checked>
+      <span class="travel-icon">🚶</span>
+      <span>Walking</span>
+    </label>
+
+    <label class="travel-option">
+      <input type="radio" name="travelMode" value="hiking" id="navigationModeOption">
+      <span class="travel-icon">🥾</span>
+      <span>Hiking</span>
+    </label>
+
+    <label class="travel-option">
+      <input type="radio" name="travelMode" value="bicycle" id="navigationModeOption">
+      <span class="travel-icon">🚲</span>
+      <span>Bicycle</span>
+    </label>
+
+    <label class="travel-option">
+      <input type="radio" name="travelMode" value="mountainBike" id="navigationModeOption">
+      <span class="travel-icon">🚵</span>
+      <span>Mountain bike</span>
+    </label>
+
+    <label class="travel-option">
+      <input type="radio" name="travelMode" value="eBike" id="navigationModeOption">
+      <span class="travel-icon">⚡</span>
+      <span>E-bike</span>
+    </label>
+
+    <label class="travel-option">
+      <input type="radio" name="travelMode" value="roadCycling" id="navigationModeOption">
+      <span class="travel-icon">🏁</span>
+      <span>Road cycling</span>
+    </label>
+
+    <label class="travel-option">
+      <input type="radio" name="travelMode" value="wheelchair" id="navigationModeOption">
+      <span class="travel-icon">♿</span>
+      <span>Wheelchair</span>
+    </label>
+  </div>
+
+  <div class="modal-note">
+    This setting applies to online route recovery.
+    Your recorded trail and offline navigation remain unchanged.
+  </div>
+
+  <div class="modal-actions">
+    <button type="button" class="cancel-btn" id="navigationModeCancelBtn">Cancel</button>
+    <button type="button" class="continue-btn" id="navigationModeContinueBtn">Continue →</button>
+  </div>
+</div>
+
+
       <!-- ==================== BOTTOM NAVIGATION ==================== -->
       <nav class="bottom-nav" aria-label="Primary">
         <a

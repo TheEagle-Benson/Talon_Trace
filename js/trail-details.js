@@ -461,5 +461,5 @@ followTrailBtn.addEventListener('click', () => {
     notify("Database Failed To Load.", "toast-error")
     return 
   }
-  let coords = watchLocation(trailObj.trail.coords)
+  let coords = watchLocation(trailObj.trail.coords, trailObj.trail.total_distance)
 })
