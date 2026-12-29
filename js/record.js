@@ -41,6 +41,7 @@ const cancelSaveTrailBtn = document.querySelector("#cancelSaveTrailBtn")
 const confirmSaveTrailBtn = document.querySelector("#confirmSaveTrailBtn")
 const discardTrailBtn = document.querySelector("#discardTrailBtn")
 const trailSummary = document.querySelector(".save-trail-modal__subtitle")
+const bottomNavContainer = document.querySelector(".bottom-nav")
 
 
 let engineState = States.IDLE
@@ -240,6 +241,15 @@ function checkGpsReady(gpsReadyState) {
   return 
 }
 
+function currentTab(event) {
+  const clickedEl = event.target.closest(".nav-btn")
+  if (!clickedEl) {
+    return false
+  }
+  const activeTab = bottomNavContainer.querySelector(".is-active").classList.remove("is-active")
+  clickedEl.classList.add("is-active")
+}
+
 updateGpsReady(checkGpsReady)
 updateUi(updateUI)
 
@@ -361,4 +371,8 @@ discardTrailBtn.addEventListener("click", (event) => {
   recordingStatus.innerHTML = '<span class="record-status__dot"></span> Not Recording'
   closeModal()
   console.log("Not Recording...")
+})
+
+bottomNavContainer.addEventListener((event) => {
+  currentTab(event)
 })

@@ -132,6 +132,15 @@ function gpsStatus() {
   })
 }
 
+function currentTab(event) {
+  const clickedEl = event.target.closest(".nav-btn")
+  if (!clickedEl) {
+    return false
+  }
+  const activeTab = bottomNavContainer.querySelector(".is-active").classList.remove("is-active")
+  clickedEl.classList.add("is-active")
+}
+
 gpsStatus()
 displayStat()
 setInterval(() => {
