@@ -1299,7 +1299,7 @@ svg {
 
 .detail-body {
   padding: 0 var(--gutter);
-  margin-top: -30px;
+  margin-top: 20px;
   position: relative;
   z-index: 2;
 }
