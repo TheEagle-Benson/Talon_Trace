@@ -99,6 +99,7 @@ function pauseWatch() {
   engineState = States.PAUSED
   isWatching = false
   watchID = null
+  pauseResumeBtn.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M7 6v12l10-6z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>`
   console.log("Paused...")
 }
 
@@ -107,6 +108,7 @@ function resumeWatch() {
   startTime = Date.now()
   engineState = States.RECORDING
   isWatching = true
+  pauseResumeBtn.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"/></svg>`
   startWatch()
   durationIntervalID = setInterval(calculateDuration, 1000)
   lastFixIntervalID = setInterval(updateLastFix, 1000)
