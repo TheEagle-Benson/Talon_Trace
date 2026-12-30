@@ -692,6 +692,7 @@ svg {
   width: 100%;
   color: var(--paper-100);
   text-align: left;
+  overflow-x: ellipse;
 }
 
 .recent-item__glyph {
@@ -720,9 +721,7 @@ svg {
 .recent-item__name {
   font-size: 14.5px;
   font-weight: 700;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  line-height: 20px;
 }
 
 .recent-item__meta {
