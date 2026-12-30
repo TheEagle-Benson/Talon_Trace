@@ -123,6 +123,69 @@
       </div>
     </div>
 
+    <!-- ==================== IN-DEVELOPMENT NOTICE MODAL ====================
+     Add this to any screen/page that isn't finished yet. Dismissible,
+     not a hard block — visitor can close it and still look around.
+     Toggle `.is-open` on load (e.g. via a small inline script, or your
+     page's own JS) so it shows automatically when the page opens.
+     ==================================================================== -->
+<div class="modal-scrim" id="devNoticeModalScrim"></div>
+<div class="dev-notice-modal" id="devNoticeModal" role="dialog" aria-modal="true" aria-labelledby="devNoticeModalTitle" tabindex="-1">
+  <div class="dev-notice-modal__handle"></div>
+
+  <div class="dev-notice-modal__header">
+    <span class="dev-notice-modal__icon">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </span>
+    <div class="dev-notice-modal__heading">
+      <h2 class="dev-notice-modal__title" id="devNoticeModalTitle">This page is still being built</h2>
+      <p class="dev-notice-modal__subtitle">Talon Trace — active development</p>
+    </div>
+    <button type="button" class="dev-notice-modal__close" id="closeDevNoticeBtn" aria-label="Close">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+
+  <div class="dev-notice-modal__body">
+    <ul class="dev-notice-list">
+      <li class="dev-notice-item">
+        <span class="dev-notice-item__icon dev-notice-item__icon--amber">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2l10 18H2L12 2z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 9v4M12 16.5h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </span>
+        <span class="dev-notice-item__text">
+          <span class="dev-notice-item__title">Work in progress</span>
+          <span class="dev-notice-item__desc">This screen is part of an app still being actively developed. Its design and layout may still change.</span>
+        </span>
+      </li>
+
+      <li class="dev-notice-item">
+        <span class="dev-notice-item__icon dev-notice-item__icon--red">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="M8 8l8 8M16 8l-8 8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        </span>
+        <span class="dev-notice-item__text">
+          <span class="dev-notice-item__title">Buttons may not work yet</span>
+          <span class="dev-notice-item__desc">Some actions on this page aren't wired up to real functionality. Tapping them may do nothing, or only partly work.</span>
+        </span>
+      </li>
+
+      <li class="dev-notice-item">
+        <span class="dev-notice-item__icon dev-notice-item__icon--teal">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </span>
+        <span class="dev-notice-item__text">
+          <span class="dev-notice-item__title">Sample content only</span>
+          <span class="dev-notice-item__desc">Any trails, names, numbers or photos shown here are placeholder examples, not real data.</span>
+        </span>
+      </li>
+    </ul>
+  </div>
+
+  <div class="dev-notice-modal__actions">
+    <a href="home.html" class="btn btn--secondary">Back to Home</a>
+    <button type="button" class="btn btn--primary" id="continueDevNoticeBtn">Look around anyway</button>
+  </div>
+</div>
+
     <div class="bottom-spacer"></div>
   </section>
   <!-- ==================== BOTTOM NAVIGATION ==================== -->
@@ -224,5 +287,7 @@
 </nav>
 </div>
   <script type="module" src="../js/nav.js"></script>
+  <script type="module" src="../js/offline.js"></script>
+
 </body>
 </html>
