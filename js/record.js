@@ -1,6 +1,13 @@
 import {geo_optional_args, success_callback, error_callback, matrixList, filteredCoords, updateTrailsCallback, updateUi, updateGpsReady } from './gps.js';
 import { calculateTotalDistance, calculateTotalElapsedTime, formatTime, notify, enableStoragePersistence } from './utils.js';
 import { saveTrail } from './db.js';
+import {
+  startIcon,
+  endIcon,
+  userIcon,
+  accuracyCircleStyle,
+  trailLineStyle
+} from './markers.js'
 
 let watchID = null
 let isWatching = false
@@ -15,6 +22,10 @@ let totalElapsedTime = 0
 let durationIntervalID = null
 let lastFixIntervalID = null
 let durationSegmentsArray = null
+let currentPosMarker
+let startPosMarker
+let endPosMarker
+let accuracyCircle
 
 const States = Object.freeze({
   RECORDING: "RECORDING",
@@ -122,18 +133,49 @@ function plotCoords() {
 }).addTo(map);
 
 
-trail = L.polyline([], {
-  color: 'green',
-  weight: 4,
+trail = L.polyline([], trailLineStyle).addTo(map)
+
+currentPosMarker = window.L.marker([0,0], { icon: userIcon,  zIndexOffset: 1000 }).addTo(map);
+
+startPosMarker = window.L.marker([0,0], { icon: startIcon, zIndexOffset: 500, title: 'Start (A)' }).addTo(map);
+
+accuracyCircle = L.circle([0,0], {
+  radius: 0,
+  ...accuracyCircleStyle
 }).addTo(map)
+
+endPosMarker = window.L.marker([0, 0], {
+  icon: endIcon,
+  zIndexOffset: 500,
+  title: 'End (B)'
+})
+}
+
+function plotEndMarker() {
+  if (matrixList.length === 0) {
+    console.warn("No recorded coordinates available for end marker.")
+    return
+  }
+
+  const lastCoords = matrixList[matrixList.length - 1]
+
+  endPosMarker.setLatLng(lastCoords).addTo(map)
+
+  map.removeLayer(currentPosMarker)
+  map.removeLayer(accuracyCircle)
 }
 
 function updateTrail() {
   trail.setLatLngs(matrixList)
   if (matrixList.length > 0) {
   let currCoords = matrixList[matrixList.length - 1]
+  currentPosMarker.setLatLng(currCoords)
+  startPosMarker.setLatLng(matrixList[0])
+  accuracyCircle.setLatLng(currCoords)
+  accuracyCircle.setRadius(getCurrentAccuracy())
   map.panTo(currCoords)
 }
+
 console.log('Drawn')
 }
 
@@ -224,6 +266,8 @@ function restDefault() {
   recordDurationDisplay.textContent = '00:00:00'
   recordAccuracyDisplay.textContent = '0m'
   distanceValueDisplay.innerHTML = `0<span class="unit">km</span>`
+  pauseResumeBtn.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"/></svg>`
+  console.log("Paused...")
 }
 
 function checkGpsReady(gpsReadyState) {
@@ -243,14 +287,6 @@ function checkGpsReady(gpsReadyState) {
   return 
 }
 
-function currentTab(event) {
-  const clickedEl = event.target.closest(".nav-btn")
-  if (!clickedEl) {
-    return false
-  }
-  const activeTab = bottomNavContainer.querySelector(".is-active").classList.remove("is-active")
-  clickedEl.classList.add("is-active")
-}
 
 updateGpsReady(checkGpsReady)
 updateUi(updateUI)
@@ -338,12 +374,14 @@ confirmSaveTrailBtn.addEventListener("click", async (event) => {
   if (watchID) {
     geolocation.clearWatch(watchID)
   }
+  restDefault()
   engineState = States.IDLE
   isWatching = false
   watchID = null
   recordSheet.setAttribute("data-state", engineState.toLowerCase())
   recordingStatus.classList.remove("is-live")
   recordingStatus.innerHTML = '<span class="record-status__dot"></span> Not Recording'
+   plotEndMarker()
   console.log("Not Recording...")
   console.log(trailObjectDb)
   
@@ -371,10 +409,8 @@ discardTrailBtn.addEventListener("click", (event) => {
   recordSheet.setAttribute("data-state", engineState.toLowerCase())
   recordingStatus.classList.remove("is-live")
   recordingStatus.innerHTML = '<span class="record-status__dot"></span> Not Recording'
+  map.removeLayer(currentPosMarker)
+  map.removeLayer(accuracyCircle)
   closeModal()
   console.log("Not Recording...")
-})
-
-bottomNavContainer.addEventListener((event) => {
-  currentTab(event)
 })

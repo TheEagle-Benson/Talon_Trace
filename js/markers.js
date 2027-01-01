@@ -1,6 +1,6 @@
 // js/markers.js: Talon Trace Leaflet markers (image based, works offline)
 // Needs Leaflet loaded first (global `L`). Image paths are relative to the HTML page.
-const DIR = '../img/markers/svg/';
+const DIR = new URL('../assests/svg/', import.meta.url).href
 
 const icon = (name, size, anchor, popupY) => L.icon({
   iconUrl: `${DIR}${name}.svg`,
