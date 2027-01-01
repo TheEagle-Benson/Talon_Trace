@@ -2,6 +2,16 @@ import { haversineDistance } from "./gps.js"
 
 import { notify } from "./utils.js"
 
+import {
+  startIcon,
+  endIcon,
+  userIcon,
+  accuracyCircleStyle,
+  trailLineStyle,
+  trailDoneStyle,
+  trailRemainingStyle
+} from "./markers.js"
+
 
 
 const TRAILHEAD_THRESHOLD = 30
@@ -76,6 +86,11 @@ let progressNoticeTimeout = null
 let hasNavigationStarted = false
 let hasInternet = false
 let navigationModeValue = "walking"
+let startLocationMarker
+let endLocationMarker
+let accuracyCircle
+let completedTrail
+let remainingTrail
 
 function success_callback(position) {
   const {latitude, longitude, accuracy} = position.coords
@@ -136,10 +151,17 @@ export function watchLocation(coords, trailTotalDistance) {
 function handleCoords(coords) {
   if (checkAccuracy(coords)) {
     routeNavigation(coords)
-    currentLocationMarker.setLatLng([coords.lat, coords.long])
-    map.panTo([coords.lat, coords.long])
+
+    const currentCoords = [coords.lat, coords.long]
+
+    currentLocationMarker.setLatLng(currentCoords)
+    accuracyCircle.setLatLng(currentCoords)
+    accuracyCircle.setRadius(coords.accuracy)
+
+    map.panTo(currentCoords)
   }
-  return 
+
+  return
 }
 
 function checkAccuracy(coords) {
@@ -205,6 +227,7 @@ function offlineRouting(coord, nearestObject) {
     }
 
       currentTrailIndex = nearestObject.closestIndex
+      updateTrailDisplay()
       console.log('user is in acceptable range')
       let distanceCovered = calculateDistanceCovered(navigationStartIndex, currentTrailIndex)
       console.log("Distance covered:", distanceCovered)
@@ -270,25 +293,63 @@ async function onlineRouting() {
   }
 }
   
-  
 function initOnes() {
-  polylineCoords = Array()
+  polylineCoords = []
+
   trailCoords.forEach(coord => {
     polylineCoords.push([coord.lat, coord.long])
   })
 
-   if (!map) {
-     map = window.L.map('trailDetailMap').setView([0,0], 15)
+  if (!map) {
+    map = window.L.map('trailDetailMap').setView([0, 0], 15)
+
     window.L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 19,
       attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-    }).addTo(map);
+    }).addTo(map)
   }
-  window.L.polyline(polylineCoords, {
-    color: "cyan", 
-    weight: 4
+
+  // Trail progress lines
+  completedTrail = window.L.polyline([], trailDoneStyle).addTo(map)
+
+  remainingTrail = window.L.polyline(polylineCoords, trailRemainingStyle).addTo(map)
+
+  // Start marker
+  startLocationMarker = window.L.marker(polylineCoords[0], {
+    icon: startIcon,
+    title: 'Start (A)'
   }).addTo(map)
-  currentLocationMarker = window.L.marker([0,0]).addTo(map)
+
+  // End marker
+  endLocationMarker = window.L.marker(polylineCoords[polylineCoords.length - 1], {
+    icon: endIcon,
+    title: 'End (B)'
+  }).addTo(map)
+
+  // Current location marker
+  currentLocationMarker = window.L.marker([0, 0], {
+    icon: userIcon,
+    zIndexOffset: 1000
+  }).addTo(map)
+
+  // GPS accuracy circle
+  accuracyCircle = window.L.circle([0, 0], {
+    radius: 0,
+    ...accuracyCircleStyle
+  }).addTo(map)
+}
+
+function updateTrailDisplay() {
+  const completedCoords = navigationCoords
+    .slice(navigationStartIndex, currentTrailIndex + 1)
+    .map(coord => [coord.lat, coord.long])
+
+  const remainingCoords = navigationCoords
+    .slice(currentTrailIndex)
+    .map(coord => [coord.lat, coord.long])
+
+  completedTrail.setLatLngs(completedCoords)
+  remainingTrail.setLatLngs(remainingCoords)
 }
 
 function findNearestTrailPoint(coords) {
