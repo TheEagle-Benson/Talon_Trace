@@ -192,30 +192,40 @@
           </div>
 
           <div class="detail-actions">
-            <button
-              class="btn btn--primary"
-              id="followTrailBtn"
-              data-demo-nav-target="screen-record"
-            >
-              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path
-                  d="M12 2l3 7h7l-5.5 4.5L18.5 21 12 16.5 5.5 21l2-7.5L2 9h7z"
-                  stroke="currentColor"
-                  stroke-width="0"
-                  fill="currentColor"
-                  opacity="0"
-                />
-                <path
-                  d="M4 20 L10 12 L14 15 L20 6"
-                  stroke="currentColor"
-                  stroke-width="2.2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                />
-                <circle cx="20" cy="6" r="2" fill="currentColor" />
-              </svg>
-              Follow This Trail
-            </button>
+            <!-- ==================== FOLLOW TRAIL CONTROLS ====================
+     Replaces the plain "Follow This Trail" button once navigation
+     starts. All three states live in the DOM at once — JS toggles
+     which one shows by setting data-state on the wrapper, same
+     pattern as your existing #recordSheet[data-state].
+     JS hooks: #followIdleBtn, #followPauseBtn, #followResumeBtn,
+               #followStopBtn
+     ==================================================================== -->
+<div class="follow-controls" id="followControls" data-state="idle">
+
+  <!-- STATE: idle — shown before following starts -->
+  <button class="btn btn--primary follow-controls__idle" id="followIdleBtn">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20 L10 12 L14 15 L20 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="6" r="2" fill="currentColor"/></svg>
+    Follow This Trail
+  </button>
+
+  <!-- STATE: following / paused — shown once navigation starts -->
+  <div class="follow-controls__active">
+    <button class="btn btn--secondary follow-controls__pause" id="followPauseBtn" aria-label="Pause navigation">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"/></svg>
+      Pause
+    </button>
+
+    <button class="btn btn--primary follow-controls__resume" id="followResumeBtn" aria-label="Resume navigation">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M10 8l6 4-6 4V8z" fill="currentColor"/></svg>
+      Resume
+    </button>
+
+    <button class="btn btn--danger follow-controls__stop" id="followStopBtn">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg>
+      Stop Following
+    </button>
+  </div>
+</div>
             <div class="detail-actions-row">
               <button class="btn btn--secondary" id="exportGpxBtn">
                 <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -594,6 +604,77 @@
     <button type="button" class="continue-btn" id="navigationModeContinueBtn">Continue →</button>
   </div>
 </div>
+
+<!-- Stop Navigation Confirmation -->
+<div
+  class="modal-scrim"
+  id="stopNavigationModalScrim"
+></div>
+
+<div
+  class="confirm-modal"
+  id="stopNavigationModal"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="stopNavigationModalTitle"
+  aria-describedby="stopNavigationModalBody"
+  tabindex="-1"
+>
+  <div class="confirm-modal__icon">
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="24"
+      height="24"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M12 9v4" />
+      <path d="M12 17h.01" />
+      <path d="M10.3 3.9 2.6 17.2a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z" />
+    </svg>
+  </div>
+
+  <h3
+    class="confirm-modal__title"
+    id="stopNavigationModalTitle"
+  >
+    Stop navigation?
+  </h3>
+
+  <p
+    class="confirm-modal__body"
+    id="stopNavigationModalBody"
+  >
+    Are you sure you want to stop following this trail?
+    Your current navigation progress will be lost, but
+    your saved trail and its recorded points will remain
+    untouched.
+  </p>
+
+  <div class="confirm-modal__actions">
+    <button
+      type="button"
+      class="btn btn--secondary btn--sm"
+      id="cancelStopNavigationBtn"
+    >
+      Keep Following
+    </button>
+
+    <button
+      type="button"
+      class="btn btn--danger btn--sm"
+      id="confirmStopNavigationBtn"
+    >
+      Stop Navigation
+    </button>
+  </div>
+</div>
+
 
 
       <!-- ==================== BOTTOM NAVIGATION ==================== -->

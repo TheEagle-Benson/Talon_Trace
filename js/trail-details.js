@@ -46,7 +46,7 @@ const exportGpxModal = document.querySelector('#exportGpxModal')
 const cancelExportGpxBtn = document.querySelector('#cancelExportGpxBtn')
 const confirmExportGpxBtn = document.querySelector('#confirmExportGpxBtn')
 
-const followTrailBtn = document.querySelector('#followTrailBtn') 
+const followTrailBtn = document.querySelector('#followIdleBtn') 
 
 
 

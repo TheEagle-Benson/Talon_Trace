@@ -3210,3 +3210,91 @@ svg {
 @media (prefers-reduced-motion: reduce){
   .dev-notice-modal{ transition-duration: 0.01ms !important; transition-delay: 0s !important; }
 }
+
+/* ==========================================================================
+   FOLLOW TRAIL CONTROLS — three-state button group
+   data-state on the wrapper decides what's visible:
+     "idle"       → Follow button only
+     "following"  → Pause + Stop
+     "paused"     → Resume + Stop
+   ========================================================================== */
+.follow-controls__idle,
+.follow-controls__active{ display: none; }
+
+.follow-controls[data-state="idle"] .follow-controls__idle{ display: flex; }
+
+.follow-controls[data-state="following"] .follow-controls__active,
+.follow-controls[data-state="paused"] .follow-controls__active{
+  display: flex;
+  gap: 10px;
+}
+
+/* Inside "active", show Pause only in "following", Resume only in "paused" */
+.follow-controls__pause,
+.follow-controls__resume{ display: none; flex: 1; }
+
+.follow-controls[data-state="following"] .follow-controls__pause{ display: inline-flex; }
+.follow-controls[data-state="paused"] .follow-controls__resume{ display: inline-flex; }
+
+.follow-controls__stop{ flex-shrink: 0; }
+
+
+/* Stop navigation confirmation buttons */
+.confirm-modal__actions {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+}
+
+.confirm-modal__actions .btn {
+  flex: 1 1 0;
+  width: auto;
+  min-width: 0;
+  padding-left: 8px;
+  padding-right: 8px;
+}
+
+/* Follow trail controls */
+.follow-controls {
+  width: 100%;
+  min-width: 0;
+}
+
+.follow-controls__idle,
+.follow-controls__active {
+  display: none;
+  width: 100%;
+}
+
+.follow-controls[data-state="idle"] .follow-controls__idle {
+  display: flex;
+}
+
+.follow-controls[data-state="following"] .follow-controls__active,
+.follow-controls[data-state="paused"] .follow-controls__active {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+}
+
+.follow-controls__pause,
+.follow-controls__resume {
+  display: none;
+  flex: 1 1 0;
+  width: auto;
+  min-width: 0;
+}
+
+.follow-controls[data-state="following"] .follow-controls__pause {
+  display: inline-flex;
+}
+
+.follow-controls[data-state="paused"] .follow-controls__resume {
+  display: inline-flex;
+}
+
+.follow-controls__stop {
+  flex: 1 1 0;
+  width: auto;
+  min-width: 0;
+}
